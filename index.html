@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050816" />
+  <title>Merry Christmas — 25th December 2026 Extravaganza ✨</title>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ===================================================================== */
+    :root {
+      --gold: #ffd166;
+      --gold-deep: #f4a261;
+      --crimson: #ff2e63;
+      --crimson-dark: #a81038;
+      --emerald: #00f5d4;
+      --ice: #72efdd;
+      --violet: #9d4edd;
+      --bg-deep: #040714;
+      --bg-mid: #0a1433;
+      --glass-bg: rgba(15, 25, 60, 0.72);
+      --glass-border: rgba(255, 209, 102, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --safe-top: env(safe-area-inset-top, 16px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #162454 0%, var(--bg-mid) 42%, var(--bg-deep) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      line-height: 1.5;
+      touch-action: pan-y;
+    }
+
+    /* Typography helpers */
+    .font-festive {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* =====================================================================
+       2. GPU-COMPOSITED AURORA BOREALIS & TWINKLING STARS
+       (No animated blur filters on mobile for steady 60fps on Android!)
+       ===================================================================== */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora-ribbon {
+      position: absolute;
+      width: 150vw;
+      height: 55vh;
+      left: -25vw;
+      border-radius: 50%;
+      opacity: 0.36;
+      mix-blend-mode: screen;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      animation: auroraDrift 16s ease-in-out infinite alternate;
+    }
+
+    .aurora-1 {
+      top: -22vh;
+      background: radial-gradient(ellipse at center, rgba(0, 245, 212, 0.58) 0%, rgba(16, 185, 129, 0.22) 45%, transparent 72%);
+      animation-duration: 14s;
+    }
+
+    .aurora-2 {
+      top: -12vh;
+      background: radial-gradient(ellipse at center, rgba(157, 78, 221, 0.55) 0%, rgba(56, 189, 248, 0.2) 48%, transparent 74%);
+      animation-duration: 18s;
+      animation-direction: alternate-reverse;
+    }
+
+    .aurora-3 {
+      top: 4vh;
+      background: radial-gradient(ellipse at center, rgba(255, 46, 99, 0.38) 0%, rgba(255, 209, 102, 0.18) 46%, transparent 72%);
+      animation-duration: 21s;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-5vw, 0, 0) scaleY(0.92) rotate(-3deg); }
+      50% { transform: translate3d(3vw, 4vh, 0) scaleY(1.12) rotate(2deg); }
+      100% { transform: translate3d(7vw, -2vh, 0) scaleY(1) rotate(-2deg); }
+    }
+
+    /* Overdrive intensified aurora */
+    body.overdrive .aurora-ribbon {
+      opacity: 0.68;
+      animation-duration: 4.5s !important;
+    }
+
+    body.overdrive .aurora-1 {
+      background: radial-gradient(ellipse at center, rgba(255, 209, 102, 0.72) 0%, rgba(0, 245, 212, 0.38) 46%, transparent 72%);
+    }
+
+    body.overdrive .aurora-3 {
+      background: radial-gradient(ellipse at center, rgba(255, 46, 99, 0.68) 0%, rgba(157, 78, 221, 0.35) 50%, transparent 74%);
+    }
+
+    /* Rainbow Frame Edge Pulse for MEGA OVERDRIVE */
+    body.overdrive::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      box-shadow: inset 0 0 60px rgba(255, 46, 99, 0.7), inset 0 0 110px rgba(0, 245, 212, 0.55);
+      animation: megaBorderPulse 0.85s ease-in-out infinite alternate;
+    }
+
+    @keyframes megaBorderPulse {
+      0% { box-shadow: inset 0 0 40px rgba(255, 209, 102, 0.8), inset 0 0 90px rgba(255, 46, 99, 0.6); }
+      50% { box-shadow: inset 0 0 70px rgba(0, 245, 212, 0.85), inset 0 0 130px rgba(157, 78, 221, 0.65); }
+      100% { box-shadow: inset 0 0 55px rgba(255, 46, 99, 0.85), inset 0 0 110px rgba(255, 209, 102, 0.7); }
+    }
+
+    /* Screen Shake Ripple */
+    .shake-it {
+      animation: microShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes microShake {
+      10%, 90% { transform: translate3d(-2px, 1px, 0); }
+      20%, 80% { transform: translate3d(3px, -2px, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 2px, 0); }
+      40%, 60% { transform: translate3d(4px, -1px, 0); }
+    }
+
+    /* Flash Burst on Unwrap */
+    #flash-burst {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: radial-gradient(circle at center, #ffffff 0%, #ffd166 45%, transparent 80%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease-out;
+    }
+
+    #flash-burst.active {
+      opacity: 0.92;
+    }
+
+    /* Parallax Distant Snowy Mountains */
+    .parallax-mountains {
+      position: fixed;
+      bottom: -8px;
+      left: -6%;
+      width: 112%;
+      height: 22vh;
+      z-index: 1;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      opacity: 0.72;
+    }
+
+    /* Static CSS starfield with lightweight opacity twinkle */
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0.4;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.18; transform: scale(0.8); }
+      100% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    /* =====================================================================
+       3. HIGH-PERFORMANCE INTERACTIVE CANVAS (SNOW + FIREWORKS)
+       ===================================================================== */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* =====================================================================
+       4. FLYING SANTA SLEIGH TRANSITION
+       ===================================================================== */
+    .sleigh-track {
+      position: fixed;
+      top: 12vh;
+      left: 0;
+      width: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .santa-sleigh {
+      display: inline-block;
+      width: clamp(170px, 28vw, 310px);
+      transform: translate3d(-120%, 0, 0);
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.75));
+    }
+
+    .santa-sleigh.flying {
+      animation: flyAcross 9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes flyAcross {
+      0% { transform: translate3d(-120%, 18px, 0) scale(0.85) rotate(-4deg); opacity: 0; }
+      10% { opacity: 1; }
+      45% { transform: translate3d(42vw, -16px, 0) scale(1) rotate(2deg); opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate3d(115vw, 14px, 0) scale(0.9) rotate(-3deg); opacity: 0; }
+    }
+
+    /* =====================================================================
+       5. EXPLOSIVE 3D GIFT BOX INTRO OVERLAY
+       ===================================================================== */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at center, #182356 0%, #050816 78%);
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
+      will-change: transform, opacity;
+    }
+
+    #intro-overlay.unwrapping {
+      pointer-events: none;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      transform: scale(1.18);
+      pointer-events: none;
+      visibility: hidden;
+      display: none;
+    }
+
+    .intro-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      background: rgba(255, 209, 102, 0.08);
+    }
+
+    .intro-title {
+      font-size: clamp(2rem, 7vw, 3.6rem);
+      margin: 0 0 10px;
+      background: linear-gradient(120deg, #fff6d6 0%, var(--gold) 45%, #ff7597 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .intro-sub {
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      margin: 0 0 38px;
+      max-width: 420px;
+    }
+
+    /* 3D Gift Box Stage */
+    .gift-stage {
+      position: relative;
+      perspective: 900px;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .shockwave-ring {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+      box-shadow: 0 0 24px var(--gold), inset 0 0 20px var(--gold);
+    }
+
+    .gift-stage.bursting .shockwave-ring {
+      animation: shockwaveExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shockwaveExpand {
+      0% { transform: scale(0.4); opacity: 1; border-width: 8px; }
+      100% { transform: scale(3.4); opacity: 0; border-width: 1px; }
+    }
+
+    .gift-box {
+      position: relative;
+      width: 168px;
+      height: 152px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: giftWobble 2.2s ease-in-out infinite;
+    }
+
+    .gift-stage:active .gift-box {
+      transform: scale(0.94);
+    }
+
+    @keyframes giftWobble {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      25% { transform: translate3d(0, -10px, 0) rotate(3deg); }
+      50% { transform: translate3d(0, -4px, 0) rotate(-2deg); }
+      75% { transform: translate3d(0, -12px, 0) rotate(2.5deg); }
+    }
+
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 148px;
+      height: 112px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff2e63 0%, #c81d4e 55%, #7f0a2b 100%);
+      border: 2px solid rgba(255, 209, 102, 0.55);
+      box-shadow: 0 20px 45px rgba(255, 46, 99, 0.42), inset 0 2px 14px rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+
+    .gift-ribbon-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 100%;
+      background: linear-gradient(90deg, #e09f3e 0%, #ffe699 50%, #e09f3e 100%);
+      box-shadow: 0 0 12px rgba(255, 209, 102, 0.5);
+    }
+
+    .gift-ribbon-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 22px;
+      background: linear-gradient(180deg, #e09f3e 0%, #ffe699 50%, #e09f3e 100%);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 164px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff477e 0%, #d91e52 60%, #990d35 100%);
+      border: 2px solid rgba(255, 209, 102, 0.7);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      z-index: 3;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 76px;
+      height: 30px;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: "";
+      position: absolute;
+      width: 38px;
+      height: 28px;
+      border-radius: 50% 50% 10% 50%;
+      border: 7px solid var(--gold);
+      background: rgba(255, 209, 102, 0.15);
+      box-shadow: 0 0 12px rgba(255, 209, 102, 0.6);
+    }
+
+    .gift-bow::before {
+      left: 0;
+      transform: rotate(-18deg);
+    }
+
+    .gift-bow::after {
+      right: 0;
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(18deg);
+    }
+
+    .gift-stage.bursting .gift-box {
+      animation: none;
+    }
+
+    .gift-stage.bursting .gift-lid {
+      transform: translate(-50%, -170px) rotate(-32deg) scale(1.1);
+      opacity: 0;
+    }
+
+    .tap-hint {
+      margin-top: 28px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: pulseText 1.6s ease-in-out infinite;
+    }
+
+    /* Floating Tap Emojis */
+    .float-emoji {
+      position: fixed;
+      z-index: 35;
+      pointer-events: none;
+      font-size: 1.6rem;
+      will-change: transform, opacity;
+      animation: floatUpFade 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% { transform: translate3d(-50%, -50%, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate3d(-50%, -135px, 0) scale(1.35) rotate(18deg); opacity: 0; }
+    }
+
+    /* Holographic 3D Spiral Christmas Tree Centerpiece */
+    .holo-tree-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto 26px;
+      position: relative;
+      width: 220px;
+      height: 230px;
+    }
+
+    #tree-canvas {
+      width: 220px;
+      height: 220px;
+      display: block;
+      filter: drop-shadow(0 0 18px rgba(0, 245, 212, 0.45));
+    }
+
+    .tree-halo {
+      position: absolute;
+      bottom: 18px;
+      width: 150px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 209, 102, 0.55);
+      box-shadow: 0 0 22px rgba(255, 209, 102, 0.4), inset 0 0 14px rgba(0, 245, 212, 0.35);
+      animation: haloPulse 2.4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes haloPulse {
+      from { transform: scale(0.92); opacity: 0.55; }
+      to { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Floating Action Button (Confetti Cannon) */
+    .fab-cannon {
+      position: fixed;
+      right: 16px;
+      bottom: calc(var(--safe-bottom) + 18px);
+      z-index: 45;
+      min-height: 54px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #ff2e63 0%, #9d4edd 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 26px rgba(255, 46, 99, 0.5);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: transform 0.16s ease;
+    }
+
+    .fab-cannon:active {
+      transform: scale(0.92);
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.6; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* =====================================================================
+       6. MAIN EXPERIENCE LAYOUT & FLOATING CONTROLS
+       ===================================================================== */
+    .main-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: calc(var(--safe-top) + 28px) 18px calc(var(--safe-bottom) + 96px);
+    }
+
+    /* Bottom Effect Action Bar (Only Cannon & Mega Overdrive) */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--safe-bottom) + 12px);
+      z-index: 45;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .bottom-bar .cta-btn {
+      pointer-events: auto;
+      min-height: 48px;
+      padding: 0 20px;
+      font-size: 0.92rem;
+    }
+
+    @supports (backdrop-filter: blur(8px)) {
+      @media (min-width: 768px) {
+        .card-panel {
+          backdrop-filter: blur(10px);
+        }
+      }
+    }
+
+    /* Hero Greeting */
+    .hero {
+      text-align: center;
+      padding: 20px 8px 42px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--emerald);
+      font-size: clamp(0.75rem, 2.5vw, 0.88rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 11vw, 5.4rem);
+      margin: 0 0 14px;
+      line-height: 1.05;
+      background: linear-gradient(120deg, #fff8e1 0%, var(--gold) 28%, #ff6b93 58%, var(--emerald) 85%, #fff8e1 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 5s linear infinite;
+      filter: drop-shadow(0 6px 24px rgba(255, 209, 102, 0.28));
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 220% center; }
+    }
+
+    body.overdrive .hero-title {
+      animation: shimmerText 1.6s linear infinite, heroBounce 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroBounce {
+      from { transform: scale(1) translate3d(0, 0, 0); }
+      to { transform: scale(1.04) translate3d(0, -6px, 0); }
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 3.2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cta-btn {
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.96);
+    }
+
+    .cta-primary {
+      background: linear-gradient(135deg, #ff2e63 0%, #f4a261 100%);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(255, 46, 99, 0.4);
+    }
+
+    .cta-secondary {
+      background: rgba(255, 209, 102, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+    }
+
+    .cta-btn.overdrive-on {
+      background: linear-gradient(135deg, #00f5d4 0%, #9d4edd 55%, #ff2e63 100%);
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.65);
+    }
+
+    /* Section Headings */
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+      margin: 46px 0 8px;
+      color: var(--gold);
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0 0 24px;
+    }
+
+    /* =====================================================================
+       7. 3D-TILT / TAP-FLIP WISH ORNAMENT CARDS
+       ===================================================================== */
+    .ornaments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      perspective: 1000px;
+    }
+
+    .ornament-card {
+      position: relative;
+      height: 210px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: manipulation;
+    }
+
+    .ornament-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(168, 16, 56, 0.88) 0%, rgba(20, 26, 68, 0.92) 100%);
+      border-color: rgba(255, 209, 102, 0.6);
+    }
+
+    .ornament-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(255, 209, 102, 0.35));
+    }
+
+    .card-front h3 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .card-front p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card-back p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #fff;
+    }
+
+    /* =====================================================================
+       7B. INTERACTIVE WAX-SEALED CHRISTMAS LETTER
+       ===================================================================== */
+    .letter-section {
+      margin: 26px auto 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1100px;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(100%, 440px);
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: min-height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrap.open {
+      min-height: 460px;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #7a102b 0%, #4d081c 60%, #340512 100%);
+      border: 2px solid rgba(255, 209, 102, 0.52);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.52), 0 0 32px rgba(255, 209, 102, 0.14);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.35s ease, opacity 0.45s ease;
+    }
+
+    .envelope-body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+        linear-gradient(210deg, rgba(0, 0, 0, 0.28) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Decorative lower diagonal flaps */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before,
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .envelope-pocket::before {
+      background: linear-gradient(135deg, #8f1434 0%, #5c0b22 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      background: linear-gradient(225deg, #8f1434 0%, #5c0b22 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+
+    /* Top 3D folding flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(180deg, #a8183d 0%, #6d0d27 100%);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.2s ease;
+      z-index: 4;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-bottom: 1px solid rgba(255, 209, 102, 0.35);
+    }
+
+    .envelope-wrap.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax seal button */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffd166 0%, #e09f3e 48%, #a66316 100%);
+      border: 3px solid #ffe9a8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 209, 102, 0.5);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      color: #5c0c2c;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .envelope-wrap.open .wax-seal {
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+    }
+
+    .envelope-label {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      z-index: 5;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .envelope-wrap.open .envelope-label {
+      opacity: 0;
+    }
+
+    /* Parchment Letter Card sliding out */
+    .letter-parchment {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 92%;
+      max-width: 410px;
+      transform: translate(-50%, -50%) scale(0.84);
+      opacity: 0;
+      pointer-events: none;
+      border-radius: 18px;
+      padding: 28px 24px 24px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 245, 214, 0.98) 0%, #f6ead0 55%, #e8d5b0 100%);
+      color: #2d1b1e;
+      border: 2px solid #d4a346;
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.52),
+        0 0 28px rgba(255, 209, 102, 0.28),
+        inset 0 0 0 6px rgba(212, 163, 70, 0.16);
+      z-index: 2;
+      transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+        opacity 0.45s ease 0.14s;
+      text-align: left;
+    }
+
+    .envelope-wrap.open .letter-parchment {
+      transform: translate(-50%, -52%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 6;
+    }
+
+    .letter-corner {
+      position: absolute;
+      font-size: 1.15rem;
+      opacity: 0.9;
+      pointer-events: none;
+      user-select: none;
+    }
+    .letter-corner.tl { top: 10px; left: 12px; }
+    .letter-corner.tr { top: 10px; right: 12px; }
+    .letter-corner.bl { bottom: 10px; left: 12px; }
+    .letter-corner.br { bottom: 10px; right: 12px; }
+
+    .letter-greeting {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #8b1433;
+      margin: 4px 0 12px;
+    }
+
+    .letter-body-text {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #3a2326;
+      margin: 0 0 18px;
+    }
+
+    .letter-signature {
+      text-align: right;
+      margin: 0 0 14px;
+      padding-right: 4px;
+    }
+
+    .letter-signature-top {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #5c3a3e;
+      margin: 0 0 2px;
+    }
+
+    .letter-signature-name {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Georgia', cursive, serif;
+      font-style: italic;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #8b1433;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .letter-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 20, 51, 0.35);
+      background: rgba(139, 20, 51, 0.08);
+      color: #8b1433;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .letter-close-btn:active {
+      transform: scale(0.95);
+    }
+
+    .letter-actions {
+      text-align: center;
+    }
+
+    /* Toast Message */
+    #toast {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 20px);
+      left: 50%;
+      transform: translate3d(-50%, 90px, 0);
+      background: rgba(12, 22, 52, 0.96);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    /* Reduced Motion Respect */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .aurora-ribbon {
+        opacity: 0.25;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GPU-Composited Sky Layer (Aurora + Stars) -->
+  <div class="sky-layer" id="sky-layer" aria-hidden="true">
+    <div class="aurora-ribbon aurora-1"></div>
+    <div class="aurora-ribbon aurora-2"></div>
+    <div class="aurora-ribbon aurora-3"></div>
+  </div>
+
+  <!-- Parallax Distant Snowy Mountains -->
+  <svg id="parallax-mountains" class="parallax-mountains" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 170 L180 75 L340 155 L520 48 L740 145 L930 62 L1140 150 L1310 70 L1440 140 L1440 220 L0 220 Z" fill="rgba(11, 22, 54, 0.85)" />
+    <path d="M0 190 L220 110 L420 178 L680 86 L890 170 L1120 96 L1340 168 L1440 130 L1440 220 L0 220 Z" fill="rgba(20, 38, 84, 0.72)" />
+    <path d="M520 48 L555 82 L532 76 L512 90 L498 76 L484 82 Z" fill="rgba(255,255,255,0.65)" />
+    <path d="M930 62 L960 92 L938 86 L920 98 L905 84 Z" fill="rgba(255,255,255,0.55)" />
+  </svg>
+
+  <!-- Flash Burst Overlay -->
+  <div id="flash-burst" aria-hidden="true"></div>
+
+  <!-- Interactive Fireworks, Shooting Stars, Confetti & Snowfall Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Flying Santa Sleigh SVG -->
+  <div class="sleigh-track" aria-hidden="true">
+    <svg id="santa-sleigh" class="santa-sleigh" viewBox="0 0 320 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sparkling Trail -->
+      <path d="M5 62 Q40 50 75 62" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="18" cy="58" r="2.5" fill="#ffd166"/>
+      <circle cx="38" cy="64" r="2" fill="#00f5d4"/>
+      <circle cx="56" cy="56" r="3" fill="#ffd166"/>
+      <!-- Sleigh -->
+      <path d="M72 64 C82 78, 128 78, 146 62 L142 54 C126 68, 88 68, 78 58 Z" fill="#ffd166"/>
+      <path d="M84 40 L128 40 L138 60 L82 60 Z" fill="#ff2e63" stroke="#ffd166" stroke-width="2"/>
+      <!-- Santa Silhouette -->
+      <circle cx="105" cy="28" r="8" fill="#ffe0bd"/>
+      <path d="M97 24 Q105 8 116 20 Z" fill="#ff2e63"/>
+      <circle cx="117" cy="20" r="3" fill="#ffffff"/>
+      <path d="M96 36 C96 31, 114 31, 116 40 L94 40 Z" fill="#ff2e63"/>
+      <!-- Reins -->
+      <path d="M134 48 Q175 56 218 42" stroke="#ffd166" stroke-width="1.8" fill="none"/>
+      <!-- Reindeer 1 -->
+      <g transform="translate(198, 22)" fill="#ffd166">
+        <ellipse cx="22" cy="26" rx="14" ry="7"/>
+        <circle cx="36" cy="18" r="5"/>
+        <path d="M36 13 L40 4 M38 11 L43 8" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M14 32 L10 44 M28 32 L34 44" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="42" cy="18" r="2.2" fill="#ff2e63"/>
+      </g>
+      <!-- Reindeer 2 -->
+      <g transform="translate(254, 16)" fill="#ffe699">
+        <ellipse cx="22" cy="26" rx="14" ry="7"/>
+        <circle cx="36" cy="18" r="5"/>
+        <path d="M36 13 L40 4 M38 11 L43 8" stroke="#ffe699" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M14 32 L10 44 M28 32 L34 44" stroke="#ffe699" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="42" cy="18" r="2.6" fill="#ff2e63"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Explosive 3D Gift Box Intro -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="Unwrap Christmas Day Gift">
+    <span class="intro-badge">25th December 2026 • Christmas Day</span>
+    <h1 class="intro-title font-festive">Tap to Open Your Christmas Gift ✨</h1>
+    <p class="intro-sub">Tap the glowing 3D gift box to unleash shooting stars, shockwave fireworks, confetti cannons &amp; pure Christmas magic.</p>
+
+    <div class="gift-stage" id="gift-stage" role="button" tabindex="0" aria-label="Tap to unwrap gift box">
+      <div class="shockwave-ring"></div>
+      <div class="gift-box">
+        <div class="gift-lid">
+          <div class="gift-bow"></div>
+          <div class="gift-ribbon-v"></div>
+        </div>
+        <div class="gift-base">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tap-hint" id="tap-hint" role="button" tabindex="0">Tap to Open Your Christmas Gift ✨</div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <span class="hero-eyebrow">Christmas Day • 25th December 2026</span>
+      <h1 class="hero-title font-festive">Merry Christmas!</h1>
+      <p class="hero-desc">
+        Celebrating 25th December 2026 with blazing shooting stars, golden confetti cannons, and a sky overflowing with joy, peace, and wonder!
+      </p>
+
+      <!-- Rotating 3D Holographic Christmas Tree -->
+      <div class="holo-tree-wrap" aria-label="Rotating 3D holographic Christmas tree">
+        <canvas id="tree-canvas" width="220" height="220"></canvas>
+        <div class="tree-halo"></div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="cta-btn cta-secondary" id="sleigh-btn">
+          <span>🛷</span> <span>Call Santa's Sleigh</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Wax-Sealed Christmas Letter -->
+    <h2 class="section-title font-festive" style="margin-top: 22px;">A Special Letter For You</h2>
+    <p class="section-sub">Tap the wax-sealed envelope to open your personal Christmas Day wish.</p>
+
+    <section class="letter-section" aria-label="Interactive Christmas Letter">
+      <div class="envelope-wrap" id="envelope-wrap">
+        <div class="envelope-body" id="envelope-body" role="button" tabindex="0" aria-label="Tap to open Christmas letter" aria-expanded="false">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="wax-seal" aria-hidden="true">🎄</div>
+          <div class="envelope-label">Tap Seal to Open ✉️</div>
+        </div>
+
+        <article class="letter-parchment" id="letter-parchment" aria-live="polite">
+          <span class="letter-corner tl" aria-hidden="true">🌿</span>
+          <span class="letter-corner tr" aria-hidden="true">❄️</span>
+          <span class="letter-corner bl" aria-hidden="true">✨</span>
+          <span class="letter-corner br" aria-hidden="true">🌲</span>
+
+          <h3 class="letter-greeting">Dear Friend,</h3>
+
+          <!-- EDIT WISH TEXT HERE -->
+          <p class="letter-body-text">
+            Wishing you the brightest and happiest Christmas! May this 25th of December fill your days with laughter, warmth, and all the little moments that make life wonderful. Thank you for being such an awesome friend—here's to many more great memories ahead!
+          </p>
+
+          <div class="letter-signature">
+            <p class="letter-signature-top">With warm wishes,</p>
+            <!-- EDIT YOUR NAME HERE -->
+            <p class="letter-signature-name">From, Harsha</p>
+          </div>
+
+          <div class="letter-actions">
+            <button type="button" class="letter-close-btn" id="letter-close-btn">
+              <span>✉️</span> <span>Tuck Back in Envelope</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom Effect Controls (NO Replay, NO Sound) -->
+    <div class="bottom-bar" role="region" aria-label="Christmas Effects Controls">
+      <button type="button" class="cta-btn cta-primary" id="cannon-btn" aria-label="Fire dual confetti cannons">
+        <span>🎊</span> <span>CANNON!</span>
+      </button>
+      <button type="button" class="cta-btn cta-secondary" id="overdrive-btn" aria-pressed="false">
+        <span>🚀</span> <span id="overdrive-label">MEGA OVERDRIVE</span>
+      </button>
+    </div>
+
+    <!-- Interactive 3D Wish Ornaments -->
+    <h2 class="section-title font-festive">Unwrap Festive Wishes</h2>
+    <p class="section-sub">Tap any ornament card on mobile (or hover/click on desktop) to reveal the wish inside.</p>
+
+    <section class="ornaments-grid" id="ornaments-grid">
+      <div class="ornament-card" tabindex="0" role="button" aria-label="Joy ornament wish">
+        <div class="card-face card-front">
+          <span class="ornament-icon">🎄</span>
+          <h3>Evergreen Joy</h3>
+          <p>Tap to flip open</p>
+        </div>
+        <div class="card-face card-back">
+          <p>May your home glow brighter than every star tonight, filled with laughter that lasts all year long. ✨</p>
+        </div>
+      </div>
+
+      <div class="ornament-card" tabindex="0" role="button" aria-label="Warmth ornament wish">
+        <div class="card-face card-front">
+          <span class="ornament-icon">🕯️</span>
+          <h3>Golden Warmth</h3>
+          <p>Tap to flip open</p>
+        </div>
+        <div class="card-face card-back">
+          <p>Sending cozy hugs, spiced cocoa vibes, and peaceful moments this 25th December. ❤️</p>
+        </div>
+      </div>
+
+      <div class="ornament-card" tabindex="0" role="button" aria-label="Magic ornament wish">
+        <div class="card-face card-front">
+          <span class="ornament-icon">🌟</span>
+          <h3>Midnight Magic</h3>
+          <p>Tap to flip open</p>
+        </div>
+        <div class="card-face card-back">
+          <p>Here is to dazzling dreams, lucky new beginnings, and miracles waiting just around the corner! 🎁</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. DEVICE DETECTION & PERFORMANCE SCALING
+      // =====================================================================
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      const CONFIG = {
+        snowCount: prefersReducedMotion ? 18 : (isMobile ? 42 : 85),
+        maxParticles: isMobile ? 160 : 340,
+        starCount: isMobile ? 40 : 75,
+        dpr: Math.min(window.devicePixelRatio || 1, 2)
+      };
+
+      const COLORS = ['#ffd166', '#ff2e63', '#00f5d4', '#72efdd', '#ffffff', '#c77dff'];
+
+      // DOM Elements
+      const skyLayer = document.getElementById('sky-layer');
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const introOverlay = document.getElementById('intro-overlay');
+      const giftStage = document.getElementById('gift-stage');
+      const tapHint = document.getElementById('tap-hint');
+      const overdriveBtn = document.getElementById('overdrive-btn');
+      const overdriveLabel = document.getElementById('overdrive-label');
+      const sleighBtn = document.getElementById('sleigh-btn');
+      const cannonBtn = document.getElementById('cannon-btn');
+      const flashBurst = document.getElementById('flash-burst');
+      const parallaxMountains = document.getElementById('parallax-mountains');
+      const treeCanvas = document.getElementById('tree-canvas');
+      const treeCtx = treeCanvas.getContext('2d');
+      const santaSleigh = document.getElementById('santa-sleigh');
+      const toastEl = document.getElementById('toast');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let overdrive = false;
+      let overdriveTimer = null;
+      let introOpen = true;
+
+      // =====================================================================
+      // 2. TOAST NOTIFICATION HELPER
+      // =====================================================================
+      let toastTimeout = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      // =====================================================================
+      // 3. GENERATE TWINKLING STARS (STATIC DOM, GPU OPACITY ONLY)
+      // =====================================================================
+      const starFrag = document.createDocumentFragment();
+      for (let i = 0; i < CONFIG.starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = (Math.random() * 100).toFixed(2) + '%';
+        star.style.top = (Math.random() * 72).toFixed(2) + '%';
+        star.style.setProperty('--dur', (Math.random() * 3 + 2).toFixed(1) + 's');
+        star.style.setProperty('--delay', (Math.random() * 3).toFixed(1) + 's');
+        starFrag.appendChild(star);
+      }
+      skyLayer.appendChild(starFrag);
+
+      // =====================================================================
+      // 4. HIGH-PERFORMANCE CANVAS (SNOW + FIREWORKS)
+      // =====================================================================
+      let resizeTimer = null;
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * CONFIG.dpr);
+        canvas.height = Math.floor(height * CONFIG.dpr);
+        ctx.setTransform(CONFIG.dpr, 0, 0, CONFIG.dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCanvas, 120);
+      }, { passive: true });
+
+      const snowflakes = [];
+      for (let i = 0; i < CONFIG.snowCount; i++) {
+        snowflakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.6 + 1,
+          vy: Math.random() * 1.1 + 0.45,
+          vx: (Math.random() - 0.5) * 0.6,
+          alpha: Math.random() * 0.6 + 0.3
+        });
+      }
+
+      const particles = [];
+      const shockwaves = [];
+      const confetti = [];
+      const meteors = [];
+      const TAP_EMOJIS = ['✨', '🎄', '⭐', '❄️', '🎁', '🎉', '🔔'];
+
+      function triggerMicroShake() {
+        if (prefersReducedMotion) return;
+        document.body.classList.remove('shake-it');
+        void document.body.offsetWidth;
+        document.body.classList.add('shake-it');
+      }
+
+      function spawnFloatingEmoji(x, y) {
+        const el = document.createElement('div');
+        el.className = 'float-emoji';
+        el.textContent = TAP_EMOJIS[Math.floor(Math.random() * TAP_EMOJIS.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1180);
+      }
+
+      function spawnShockwave(x, y, color = '#ffd166') {
+        shockwaves.push({
+          x,
+          y,
+          radius: 8,
+          maxRadius: isMobile ? 110 : 165,
+          life: 1,
+          color
+        });
+      }
+
+      function spawnMeteor() {
+        const startX = Math.random() * width * 0.85;
+        const startY = Math.random() * height * 0.25;
+        const speed = isMobile ? 11 : 15;
+        meteors.push({
+          x: startX,
+          y: startY,
+          vx: speed,
+          vy: speed * 0.48,
+          life: 1,
+          decay: 0.018 + Math.random() * 0.012,
+          color: Math.random() > 0.45 ? '#ffd166' : '#00f5d4'
+        });
+      }
+
+      function fireConfettiCannons() {
+        triggerMicroShake();
+        const perSide = isMobile ? 38 : 65;
+        for (let i = 0; i < perSide * 2; i++) {
+          const fromLeft = i < perSide;
+          const angle = fromLeft
+            ? (-Math.PI / 3 + (Math.random() - 0.5) * 0.55)
+            : (-2 * Math.PI / 3 + (Math.random() - 0.5) * 0.55);
+          const speed = Math.random() * (isMobile ? 12 : 16) + 8;
+          confetti.push({
+            x: fromLeft ? 10 : width - 10,
+            y: height - 20,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            w: Math.random() * 7 + 5,
+            h: Math.random() * 5 + 3,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.28,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            life: 1
+          });
+        }
+        showToast('Confetti Cannons Fired! 🎊✨');
+      }
+
+      function spawnFirework(x, y, count = isMobile ? 22 : 36) {
+        if (particles.length > CONFIG.maxParticles) {
+          particles.splice(0, count);
+        }
+        const primaryColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * (isMobile ? 4.2 : 5.6) + 1.4;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: Math.random() * 0.018 + 0.014,
+            color: Math.random() > 0.35 ? primaryColor : '#ffffff',
+            size: Math.random() * 2.8 + 1.4
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw Snowflakes
+        const snowSpeedMult = overdrive ? 2.1 : 1;
+        for (let i = 0; i < snowflakes.length; i++) {
+          const s = snowflakes[i];
+          s.y += s.vy * snowSpeedMult;
+          s.x += s.vx * snowSpeedMult + Math.sin(s.y * 0.012) * 0.25;
+          if (s.y > height + 6) {
+            s.y = -6;
+            s.x = Math.random() * width;
+          }
+          if (s.x > width + 6) s.x = -6;
+          if (s.x < -6) s.x = width + 6;
+
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw Fireworks Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.075; // Gravity
+          p.vx *= 0.985;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw Expanding Shockwave Rings
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.radius += (sw.maxRadius - sw.radius) * 0.14;
+          sw.life -= 0.032;
+          if (sw.life <= 0) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, sw.life);
+          ctx.strokeStyle = sw.color;
+          ctx.lineWidth = Math.max(1, 5 * sw.life);
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Draw Shooting Stars / Meteors
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life -= m.decay;
+          if (m.life <= 0 || m.x > width + 80 || m.y > height + 80) {
+            meteors.splice(i, 1);
+            continue;
+          }
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 6, m.y - m.vy * 6);
+          grad.addColorStop(0, m.color);
+          grad.addColorStop(1, 'transparent');
+          ctx.globalAlpha = Math.max(0, m.life);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 6, m.y - m.vy * 6);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw Confetti Cannon Particles
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.24; // Gravity
+          c.vx *= 0.99;
+          c.rot += c.vRot;
+          c.life -= 0.008;
+          if (c.life <= 0 || c.y > height + 30) {
+            confetti.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, c.life);
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+
+      // Periodic Meteor Shower
+      setInterval(() => {
+        if (!document.hidden && !prefersReducedMotion) {
+          spawnMeteor();
+          if (overdrive) {
+            setTimeout(spawnMeteor, 220);
+          }
+        }
+      }, 3600);
+
+      // Rotating 3D Holographic Spiral Christmas Tree Animation
+      let treeAngle = 0;
+      const treePoints = 110;
+      function drawHoloTree() {
+        treeCtx.clearRect(0, 0, 220, 220);
+        const cx = 110;
+        const baseY = 192;
+        const treeH = 152;
+
+        // Draw glowing spiral dots
+        for (let i = 0; i < treePoints; i++) {
+          const t = i / treePoints; // 0 = base, 1 = top
+          const radius = (1 - t) * 70;
+          const angle = t * Math.PI * 12 + treeAngle;
+          const x = cx + Math.cos(angle) * radius;
+          const z = Math.sin(angle); // depth -1 to 1
+          const y = baseY - t * treeH + z * 8;
+          const size = (1.6 + (z + 1) * 1.4) * (overdrive ? 1.25 : 1);
+          const alpha = 0.35 + (z + 1) * 0.32;
+
+          treeCtx.globalAlpha = Math.min(1, alpha);
+          treeCtx.fillStyle = i % 5 === 0 ? '#ffd166' : (i % 3 === 0 ? '#ff2e63' : '#00f5d4');
+          treeCtx.beginPath();
+          treeCtx.arc(x, y, size, 0, Math.PI * 2);
+          treeCtx.fill();
+        }
+
+        // Pulsing Bethlehem Star at peak
+        const starPulse = 1 + Math.sin(treeAngle * 2.5) * 0.22;
+        treeCtx.globalAlpha = 1;
+        treeCtx.save();
+        treeCtx.translate(cx, baseY - treeH - 8);
+        treeCtx.scale(starPulse, starPulse);
+        treeCtx.fillStyle = '#ffd166';
+        treeCtx.beginPath();
+        for (let s = 0; s < 5; s++) {
+          const a = (s * 4 * Math.PI) / 5 - Math.PI / 2;
+          const sx = Math.cos(a) * 13;
+          const sy = Math.sin(a) * 13;
+          if (s === 0) treeCtx.moveTo(sx, sy);
+          else treeCtx.lineTo(sx, sy);
+        }
+        treeCtx.closePath();
+        treeCtx.fill();
+        treeCtx.restore();
+
+        treeAngle += overdrive ? 0.065 : 0.024;
+        requestAnimationFrame(drawHoloTree);
+      }
+      requestAnimationFrame(drawHoloTree);
+
+      // Subtle Parallax (Gyroscope with pointer fallback)
+      let pX = 0, pY = 0;
+      function applyParallax(nx, ny) {
+        pX = Math.max(-18, Math.min(18, nx));
+        pY = Math.max(-10, Math.min(10, ny));
+        parallaxMountains.style.transform = `translate3d(${pX}px, ${pY * 0.6}px, 0)`;
+        skyLayer.style.transform = `translate3d(${-pX * 0.35}px, ${-pY * 0.25}px, 0)`;
+      }
+
+      if (window.DeviceOrientationEvent) {
+        try {
+          window.addEventListener('deviceorientation', (e) => {
+            if (e && e.gamma !== null && e.beta !== null) {
+              applyParallax(e.gamma * 0.45, (e.beta - 45) * 0.2);
+            }
+          }, { passive: true });
+        } catch (err) {
+          // Ignore if blocked by browser policy
+        }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (isMobile) return;
+        const nx = ((e.clientX / width) - 0.5) * 28;
+        const ny = ((e.clientY / height) - 0.5) * 14;
+        applyParallax(nx, ny);
+      }, { passive: true });
+
+      // Tap / Click anywhere to launch fireworks, shockwaves & floating emojis
+      window.addEventListener('pointerdown', (e) => {
+        if (introOpen) return;
+        const tag = e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        spawnFirework(e.clientX, e.clientY, isMobile ? 22 : 34);
+        spawnShockwave(e.clientX, e.clientY, COLORS[Math.floor(Math.random() * COLORS.length)]);
+        spawnFloatingEmoji(e.clientX, e.clientY);
+        triggerMicroShake();
+      }, { passive: true });
+
+      cannonBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fireConfettiCannons();
+      });
+
+      // =====================================================================
+      // 6. GIFT BOX UNWRAP
+      // =====================================================================
+      function triggerSleigh() {
+        santaSleigh.classList.remove('flying');
+        void santaSleigh.offsetWidth; // Force reflow for smooth restart
+        santaSleigh.classList.add('flying');
+      }
+
+      function unwrapGift() {
+        if (!introOpen || giftStage.classList.contains('bursting')) return;
+        giftStage.classList.add('bursting');
+        introOverlay.classList.add('unwrapping');
+        triggerMicroShake();
+
+        flashBurst.classList.add('active');
+        setTimeout(() => flashBurst.classList.remove('active'), 320);
+
+        const cx = width * 0.5;
+        const cy = height * 0.48;
+        spawnFirework(cx, cy, isMobile ? 34 : 56);
+        spawnShockwave(cx, cy, '#ffd166');
+        spawnMeteor();
+
+        setTimeout(() => {
+          spawnFirework(width * 0.25, height * 0.35, isMobile ? 22 : 34);
+          spawnFirework(width * 0.75, height * 0.32, isMobile ? 22 : 34);
+          fireConfettiCannons();
+        }, 260);
+
+        setTimeout(() => {
+          introOverlay.classList.add('hidden');
+          introOverlay.style.display = 'none';
+          introOverlay.style.pointerEvents = 'none';
+          introOpen = false;
+          triggerSleigh();
+        }, 680);
+      }
+
+      giftStage.addEventListener('click', unwrapGift);
+      giftStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          unwrapGift();
+        }
+      });
+      if (tapHint) {
+        tapHint.addEventListener('click', unwrapGift);
+        tapHint.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            unwrapGift();
+          }
+        });
+      }
+
+      sleighBtn.addEventListener('click', () => {
+        triggerSleigh();
+        showToast("Santa's sleigh is soaring across the sky! 🛷");
+      });
+
+      // Periodic sleigh flyover
+      setInterval(() => {
+        if (!introOpen && !document.hidden && !overdrive) {
+          triggerSleigh();
+        }
+      }, 24000);
+
+      // =====================================================================
+      // 7. OVERDRIVE FINALE MODE
+      // =====================================================================
+      overdriveBtn.addEventListener('click', () => {
+        overdrive = !overdrive;
+        document.body.classList.toggle('overdrive', overdrive);
+        overdriveBtn.classList.toggle('overdrive-on', overdrive);
+        overdriveBtn.setAttribute('aria-pressed', String(overdrive));
+        overdriveLabel.textContent = overdrive ? 'Calm the Night' : 'MEGA OVERDRIVE';
+
+        if (overdrive) {
+          triggerSleigh();
+          fireConfettiCannons();
+          spawnMeteor();
+          showToast('MEGA OVERDRIVE ENGAGED! 🎆🌈');
+          overdriveTimer = setInterval(() => {
+            const fx = width * (0.12 + Math.random() * 0.76);
+            const fy = height * (0.1 + Math.random() * 0.45);
+            spawnFirework(fx, fy, isMobile ? 24 : 38);
+            spawnShockwave(fx, fy, COLORS[Math.floor(Math.random() * COLORS.length)]);
+            if (Math.random() > 0.5) spawnMeteor();
+          }, isMobile ? 620 : 420);
+        } else {
+          clearInterval(overdriveTimer);
+          showToast('Back to peaceful starry night ✨');
+        }
+      });
+
+      // =====================================================================
+      // 8. 3D ORNAMENT CARD FLIP (MOBILE TAP & DESKTOP CLICK)
+      // =====================================================================
+      document.querySelectorAll('.ornament-card').forEach((card) => {
+        const toggleFlip = () => {
+          card.classList.toggle('flipped');
+        };
+        card.addEventListener('click', toggleFlip);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+      });
+
+      // =====================================================================
+      // 8B. INTERACTIVE WAX-SEALED CHRISTMAS LETTER
+      // =====================================================================
+      const envelopeWrap = document.getElementById('envelope-wrap');
+      const envelopeBody = document.getElementById('envelope-body');
+      const letterCloseBtn = document.getElementById('letter-close-btn');
+
+      function openLetter(e) {
+        if (e) e.stopPropagation();
+        if (envelopeWrap.classList.contains('open')) return;
+        envelopeWrap.classList.add('open');
+        envelopeBody.setAttribute('aria-expanded', 'true');
+        const rect = envelopeWrap.getBoundingClientRect();
+        spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 3, isMobile ? 18 : 28);
+        spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#ffd166');
+      }
+
+      function closeLetter(e) {
+        if (e) e.stopPropagation();
+        envelopeWrap.classList.remove('open');
+        envelopeBody.setAttribute('aria-expanded', 'false');
+      }
+
+      envelopeBody.addEventListener('click', openLetter);
+      envelopeBody.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLetter(e);
+        }
+      });
+      letterCloseBtn.addEventListener('click', closeLetter);
+    })();
+  </script>
+</body>
+</html>
